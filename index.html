@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aria — Wireless Field Headphones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B0E14;
+    --surface: #12161F;
+    --surface-raised: #181D29;
+    --line: #262C3A;
+    --text: #F5F6FA;
+    --text-muted: #9AA0AE;
+    --cobalt: #3654FF;
+    --cobalt-soft: #3654FF22;
+    --gold: #F5B942;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, .eyebrow, .price {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  a { color: inherit; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 6vw;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--gold); }
+
+  nav ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  nav ul li a:hover { color: var(--text); }
+
+  @media (max-width: 720px) {
+    nav ul { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 4vw;
+    padding: 6vw 6vw 5vw;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 10vw; }
+  }
+
+  .product-visual {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 30% 25%, #3654FF55, transparent 55%),
+      radial-gradient(circle at 75% 70%, #F5B94244, transparent 50%),
+      linear-gradient(160deg, #181D29 0%, #0B0E14 100%);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .product-visual::before {
+    content: "";
+    position: absolute;
+    width: 62%;
+    aspect-ratio: 1.8 / 1;
+    border-radius: 999px;
+    border: 3px solid #3654FF;
+    box-shadow: 0 0 60px 6px var(--cobalt-soft);
+  }
+
+  .product-visual::after {
+    content: "";
+    position: absolute;
+    width: 62%;
+    aspect-ratio: 1 / 1;
+    top: 14%;
+    border-radius: 40%;
+    background: linear-gradient(135deg, #232A3A, #0B0E14);
+    border: 1px solid var(--line);
+  }
+
+  .visual-tag {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 1.2rem;
+  }
+
+  .subhead {
+    color: var(--text-muted);
+    font-size: 1.08rem;
+    max-width: 46ch;
+    margin-bottom: 2.2rem;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .price {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  .price-note {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--cobalt);
+    color: white;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -6px var(--cobalt-soft);
+  }
+
+  .chat-hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .pulse-dot {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .pulse-dot::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    animation: pulse 2.2s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(0.6); opacity: 0.9; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  /* ---------- Feature strip ---------- */
+  .features {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 3.4vw 6vw;
+  }
+
+  .features-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  @media (max-width: 720px) {
+    .features-grid { grid-template-columns: 1fr; }
+  }
+
+  .feature h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .feature p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  /* ---------- Assistant callout ---------- */
+  .assistant-callout {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 5vw 6vw;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  @media (max-width: 720px) {
+    .assistant-callout { grid-template-columns: 1fr; text-align: center; }
+  }
+
+  .assistant-callout h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.6rem;
+  }
+
+  .assistant-callout p {
+    color: var(--text-muted);
+    max-width: 52ch;
+  }
+
+  .arrow-cue {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--gold);
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2.5rem;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Ariа<span>.</span></div>
+  <ul>
+    <li><a href="#">Headphones</a></li>
+    <li><a href="#">Support</a></li>
+    <li><a href="#">Track Order</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="product-visual">
+    <span class="visual-tag">Aria Field — Slate Cobalt</span>
+  </div>
+
+  <div class="product-copy">
+    <div class="eyebrow">New — Spatial Audio 2</div>
+    <h1>Hear everything worth hearing.</h1>
+    <p class="subhead">
+      Aria Field pairs 40-hour battery life with adaptive noise cancellation
+      that tunes itself to the room you're in — from a quiet studio to a
+      moving train.
+    </p>
+
+    <div class="price-row">
+      <span class="price">$249</span>
+      <span class="price-note">Free shipping · 30-day returns</span>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn-primary" onclick="document.querySelector('.chat-hint').scrollIntoView({behavior:'smooth'})">
+        Chat to buy
+      </button>
+      <div class="chat-hint">
+        <span class="pulse-dot"></span>
+        Ask our shopping assistant, bottom right
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-grid">
+    <div class="feature">
+      <h3>40-hour battery</h3>
+      <p>A full week of commutes on one charge, with 10-minute fast top-ups for the days you forget.</p>
+    </div>
+    <div class="feature">
+      <h3>Adaptive ANC</h3>
+      <p>Noise cancellation that recalibrates every few seconds to the sound around you.</p>
+    </div>
+    <div class="feature">
+      <h3>Featherweight fit</h3>
+      <p>184 grams, memory-foam ear cups — built to disappear after the first ten minutes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="assistant-callout">
+  <div>
+    <h2>Skip the cart. Just ask.</h2>
+    <p>
+      Our shopping assistant can check stock, answer sizing and shipping
+      questions, and complete your purchase securely — right in this
+      conversation.
+    </p>
+  </div>
+  <div class="arrow-cue">
+    Look for the chat bubble ↘
+  </div>
+</section>
+
+<footer>
+  Aria Audio — demo storefront for Agentforce × Stripe checkout
+</footer>
+
+<!-- Agentforce Embedded Messaging -->
+<script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+			embeddedservice_bootstrap.init(
+				'00Dfj00000YngTx',
+				'Agentforce_Agent',
+				'https://orgfarm-6306583784-dev-ed.develop.my.site.com/ESWAgentforceAgent1785525986733',
+				{
+					scrt2URL: 'https://orgfarm-6306583784-dev-ed.develop.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://orgfarm-6306583784-dev-ed.develop.my.site.com/ESWAgentforceAgent1785525986733/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+</body>
+</html>
